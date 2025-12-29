@@ -1,0 +1,1456 @@
+=== 生产者-消费者问题模拟 ===
+配置: 3个生产者, 2个消费者, 缓冲区大小=10
+每个生产者生产 20 个物品
+
+[SEM_INIT] empty_slots: initial value=10
+[SEM_INIT] full_slots: initial value=0
+[SEM_INIT] buffer_mutex: initial value=1
+[SEM_WAIT_ENTER] full_slots: before wait, value=0, tid=130889886992128
+[SEM_WAIT_BLOCK] full_slots: blocking, value=0, wait_count=1, tid=130889886992128
+[SEM_WAIT_ENTER] full_slots: before wait, value=0, tid=130889878599424
+[SEM_WAIT_BLOCK] full_slots: blocking, value=0, wait_count=2, tid=130889878599424
+[SEM_WAIT_ENTER] empty_slots: before wait, value=10, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=9, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=1, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=1, tid=130889870206720
+[1766379883.966] [Producer-0] Produced item #0, buffer count: 1
+[SEM_WAIT_WAKE] full_slots: woke up, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=0, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=9, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=10, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=10, tid=130889886992128
+[1766379883.966] [Consumer-0] Consumed item #0 (from Producer-0), buffer count: 0
+[SEM_WAIT_ENTER] empty_slots: before wait, value=10, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=9, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=1, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=1, tid=130889861814016
+[1766379883.967] [Producer-1] Produced item #1, buffer count: 1
+[SEM_WAIT_WAKE] full_slots: woke up, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=0, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=9, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=10, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=10, tid=130889878599424
+[1766379883.967] [Consumer-1] Consumed item #1 (from Producer-1), buffer count: 0
+[SEM_WAIT_ENTER] empty_slots: before wait, value=10, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=9, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=1, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=1, tid=130889853421312
+[1766379883.967] [Producer-2] Produced item #2, buffer count: 1
+[SEM_WAIT_ENTER] empty_slots: before wait, value=9, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=8, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=1, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=2, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=2, tid=130889853421312
+[1766379883.978] [Producer-2] Produced item #3, buffer count: 2
+[SEM_WAIT_ENTER] empty_slots: before wait, value=8, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=7, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=2, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=3, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=3, tid=130889861814016
+[1766379883.991] [Producer-1] Produced item #4, buffer count: 3
+[SEM_WAIT_ENTER] empty_slots: before wait, value=7, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=6, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=3, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=4, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=4, tid=130889853421312
+[1766379883.992] [Producer-2] Produced item #5, buffer count: 4
+[SEM_WAIT_ENTER] empty_slots: before wait, value=6, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=5, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=4, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=5, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=5, tid=130889870206720
+[1766379884.015] [Producer-0] Produced item #6, buffer count: 5
+[SEM_WAIT_ENTER] full_slots: before wait, value=5, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=4, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=5, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=6, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=6, tid=130889886992128
+[1766379884.025] [Consumer-0] Consumed item #2 (from Producer-2), buffer count: 4
+[SEM_WAIT_ENTER] full_slots: before wait, value=4, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=3, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=6, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=7, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=7, tid=130889878599424
+[1766379884.029] [Consumer-1] Consumed item #3 (from Producer-2), buffer count: 3
+[SEM_WAIT_ENTER] empty_slots: before wait, value=7, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=6, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=3, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=4, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=4, tid=130889870206720
+[1766379884.036] [Producer-0] Produced item #7, buffer count: 4
+[SEM_WAIT_ENTER] empty_slots: before wait, value=6, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=5, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=4, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=5, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=5, tid=130889861814016
+[1766379884.039] [Producer-1] Produced item #8, buffer count: 5
+[SEM_WAIT_ENTER] full_slots: before wait, value=5, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=4, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=5, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=6, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=6, tid=130889886992128
+[1766379884.049] [Consumer-0] Consumed item #4 (from Producer-1), buffer count: 4
+[SEM_WAIT_ENTER] empty_slots: before wait, value=6, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=5, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=4, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=5, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=5, tid=130889853421312
+[1766379884.052] [Producer-2] Produced item #9, buffer count: 5
+[SEM_WAIT_ENTER] full_slots: before wait, value=5, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=4, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=5, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=6, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=6, tid=130889878599424
+[1766379884.052] [Consumer-1] Consumed item #5 (from Producer-2), buffer count: 4
+[SEM_WAIT_ENTER] empty_slots: before wait, value=6, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=5, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=4, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=5, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=5, tid=130889870206720
+[1766379884.070] [Producer-0] Produced item #10, buffer count: 5
+[SEM_WAIT_ENTER] empty_slots: before wait, value=5, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=4, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=5, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=6, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=6, tid=130889861814016
+[1766379884.087] [Producer-1] Produced item #11, buffer count: 6
+[SEM_WAIT_ENTER] empty_slots: before wait, value=4, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=3, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=6, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=7, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=7, tid=130889853421312
+[1766379884.095] [Producer-2] Produced item #12, buffer count: 7
+[SEM_WAIT_ENTER] empty_slots: before wait, value=3, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=2, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=7, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=8, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=8, tid=130889861814016
+[1766379884.098] [Producer-1] Produced item #13, buffer count: 8
+[SEM_WAIT_ENTER] full_slots: before wait, value=8, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=7, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=2, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=3, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=3, tid=130889886992128
+[1766379884.103] [Consumer-0] Consumed item #6 (from Producer-0), buffer count: 7
+[SEM_WAIT_ENTER] empty_slots: before wait, value=3, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=2, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=7, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=8, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=8, tid=130889861814016
+[1766379884.109] [Producer-1] Produced item #14, buffer count: 8
+[SEM_WAIT_ENTER] empty_slots: before wait, value=2, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=1, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=8, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=9, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=9, tid=130889853421312
+[1766379884.118] [Producer-2] Produced item #15, buffer count: 9
+[SEM_WAIT_ENTER] empty_slots: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379884.128] [Producer-0] Produced item #16, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.143] [Consumer-1] Consumed item #7 (from Producer-0), buffer count: 9
+[SEM_WAIT_ENTER] full_slots: before wait, value=9, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=8, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=1, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=2, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=2, tid=130889886992128
+[1766379884.143] [Consumer-0] Consumed item #8 (from Producer-1), buffer count: 8
+[SEM_WAIT_ENTER] empty_slots: before wait, value=2, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=1, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=8, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=9, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=9, tid=130889853421312
+[1766379884.146] [Producer-2] Produced item #17, buffer count: 9
+[SEM_WAIT_ENTER] empty_slots: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.166] [Producer-1] Produced item #18, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=1, tid=130889853421312
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=2, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=2, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.217] [Consumer-1] Consumed item #9 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.218] [Producer-2] Produced item #19, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=3, tid=130889861814016
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=4, tid=130889853421312
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=4, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.232] [Consumer-0] Consumed item #10 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379884.232] [Producer-0] Produced item #20, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=4, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.248] [Consumer-1] Consumed item #11 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.248] [Producer-1] Produced item #21, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=5, tid=130889861814016
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=6, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=6, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.290] [Consumer-0] Consumed item #12 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.290] [Producer-2] Produced item #22, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=6, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.298] [Consumer-1] Consumed item #13 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.298] [Producer-1] Produced item #23, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=7, tid=130889853421312
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=7, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.317] [Consumer-0] Consumed item #14 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379884.317] [Producer-0] Produced item #24, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=8, tid=130889861814016
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=9, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=9, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.390] [Consumer-0] Consumed item #15 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.390] [Producer-2] Produced item #25, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=9, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.391] [Consumer-1] Consumed item #16 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.391] [Producer-1] Produced item #26, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=10, tid=130889861814016
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=11, tid=130889853421312
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=11, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.485] [Consumer-0] Consumed item #17 (from Producer-2), buffer count: 9
+[SEM_WAIT_ENTER] full_slots: before wait, value=9, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=8, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=8, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=9, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=9, tid=130889870206720
+[1766379884.485] [Producer-0] Produced item #27, buffer count: 9
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=11, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.485] [Consumer-1] Consumed item #18 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.485] [Producer-1] Produced item #28, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=12, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=12, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.525] [Consumer-1] Consumed item #19 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.525] [Producer-2] Produced item #29, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=13, tid=130889861814016
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=13, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.550] [Consumer-1] Consumed item #20 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379884.550] [Producer-0] Produced item #30, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=13, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.553] [Consumer-0] Consumed item #21 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.553] [Producer-1] Produced item #31, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=14, tid=130889853421312
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=14, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.572] [Consumer-1] Consumed item #22 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.572] [Producer-2] Produced item #32, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=15, tid=130889853421312
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=16, tid=130889861814016
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=17, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=17, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.618] [Consumer-0] Consumed item #23 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.618] [Producer-2] Produced item #33, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=17, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.646] [Consumer-1] Consumed item #24 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.646] [Producer-1] Produced item #34, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=18, tid=130889853421312
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=18, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.678] [Consumer-0] Consumed item #25 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379884.678] [Producer-0] Produced item #35, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=19, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=19, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.697] [Consumer-1] Consumed item #26 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.697] [Producer-2] Produced item #36, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=20, tid=130889861814016
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=20, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.708] [Consumer-0] Consumed item #27 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379884.708] [Producer-0] Produced item #37, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=20, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.742] [Consumer-0] Consumed item #28 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.742] [Producer-1] Produced item #38, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=21, tid=130889853421312
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=22, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=22, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.768] [Consumer-1] Consumed item #29 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.768] [Producer-2] Produced item #39, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=23, tid=130889861814016
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=23, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.816] [Consumer-0] Consumed item #30 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379884.816] [Producer-0] Produced item #40, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=24, tid=130889853421312
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=24, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.837] [Consumer-1] Consumed item #31 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.838] [Producer-1] Produced item #41, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=25, tid=130889870206720
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=26, tid=130889861814016
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=26, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.898] [Consumer-1] Consumed item #32 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.898] [Producer-2] Produced item #42, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=26, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.904] [Consumer-0] Consumed item #33 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379884.904] [Producer-0] Produced item #43, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=27, tid=130889853421312
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=28, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=28, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379884.947] [Consumer-1] Consumed item #34 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379884.947] [Producer-1] Produced item #44, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=29, tid=130889861814016
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=29, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379884.989] [Consumer-0] Consumed item #35 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379884.989] [Producer-2] Produced item #45, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=29, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379885.002] [Consumer-1] Consumed item #36 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379885.002] [Producer-0] Produced item #46, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=29, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379885.015] [Consumer-0] Consumed item #37 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379885.015] [Producer-1] Produced item #47, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=30, tid=130889853421312
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=30, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379885.044] [Consumer-0] Consumed item #38 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379885.044] [Producer-2] Produced item #48, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=31, tid=130889870206720
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=32, tid=130889861814016
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=32, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379885.074] [Consumer-1] Consumed item #39 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379885.074] [Producer-0] Produced item #49, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=33, tid=130889853421312
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=33, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379885.126] [Consumer-0] Consumed item #40 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379885.126] [Producer-1] Produced item #50, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=34, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=34, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379885.139] [Consumer-1] Consumed item #41 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379885.139] [Producer-2] Produced item #51, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=35, tid=130889861814016
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=35, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379885.158] [Consumer-0] Consumed item #42 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379885.159] [Producer-0] Produced item #52, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889853421312
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=36, tid=130889853421312
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=37, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=37, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379885.197] [Consumer-1] Consumed item #43 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379885.197] [Producer-1] Produced item #53, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889861814016
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=38, tid=130889861814016
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=38, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379885.229] [Consumer-0] Consumed item #44 (from Producer-1), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889853421312
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889853421312
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889853421312
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889853421312
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889853421312
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889853421312
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889853421312
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889853421312
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889853421312
+[1766379885.230] [Producer-2] Produced item #54, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=38, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379885.259] [Consumer-1] Consumed item #45 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379885.259] [Producer-0] Produced item #55, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=38, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379885.264] [Consumer-0] Consumed item #46 (from Producer-0), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889861814016
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889861814016
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889861814016
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889861814016
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889861814016
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889861814016
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889861814016
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889861814016
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889861814016
+[1766379885.264] [Producer-1] Produced item #56, buffer count: 10
+[Producer-2] Finished. Total produced: 20
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=38, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379885.287] [Consumer-1] Consumed item #47 (from Producer-1), buffer count: 9
+[Producer-1] Finished. Total produced: 20
+[SEM_WAIT_ENTER] empty_slots: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379885.300] [Producer-0] Produced item #57, buffer count: 10
+[SEM_WAIT_ENTER] empty_slots: before wait, value=0, tid=130889870206720
+[SEM_WAIT_BLOCK] empty_slots: blocking, value=0, wait_count=39, tid=130889870206720
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=39, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889886992128
+[1766379885.331] [Consumer-0] Consumed item #48 (from Producer-2), buffer count: 9
+[SEM_WAIT_WAKE] empty_slots: woke up, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=0, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=9, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=10, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=10, tid=130889870206720
+[1766379885.331] [Producer-0] Produced item #58, buffer count: 10
+[SEM_WAIT_ENTER] full_slots: before wait, value=10, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=9, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=1, wait_count=39, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=1, tid=130889878599424
+[1766379885.363] [Consumer-1] Consumed item #49 (from Producer-0), buffer count: 9
+[SEM_WAIT_ENTER] full_slots: before wait, value=9, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=8, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=1, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=2, wait_count=39, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=2, tid=130889886992128
+[1766379885.364] [Consumer-0] Consumed item #50 (from Producer-1), buffer count: 8
+[SEM_WAIT_ENTER] empty_slots: before wait, value=2, tid=130889870206720
+[SEM_WAIT_EXIT] empty_slots: after wait, value=1, tid=130889870206720
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889870206720
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889870206720
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889870206720
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889870206720
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889870206720
+[SEM_SIGNAL_ENTER] full_slots: before signal, value=8, tid=130889870206720
+[SEM_SIGNAL_WAKE] full_slots: signaling, value=9, wait_count=2, tid=130889870206720
+[SEM_SIGNAL_EXIT] full_slots: after signal, value=9, tid=130889870206720
+[1766379885.372] [Producer-0] Produced item #59, buffer count: 9
+[SEM_WAIT_ENTER] full_slots: before wait, value=9, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=8, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=1, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=2, wait_count=39, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=2, tid=130889886992128
+[1766379885.388] [Consumer-0] Consumed item #51 (from Producer-2), buffer count: 8
+[Producer-0] Finished. Total produced: 20
+[SEM_WAIT_ENTER] full_slots: before wait, value=8, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=7, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=2, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=3, wait_count=39, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=3, tid=130889878599424
+[1766379885.420] [Consumer-1] Consumed item #52 (from Producer-0), buffer count: 7
+[SEM_WAIT_ENTER] full_slots: before wait, value=7, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=6, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=3, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=4, wait_count=39, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=4, tid=130889886992128
+[1766379885.450] [Consumer-0] Consumed item #53 (from Producer-1), buffer count: 6
+[SEM_WAIT_ENTER] full_slots: before wait, value=6, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=5, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=4, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=5, wait_count=39, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=5, tid=130889878599424
+[1766379885.517] [Consumer-1] Consumed item #54 (from Producer-2), buffer count: 5
+[SEM_WAIT_ENTER] full_slots: before wait, value=5, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=4, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=5, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=6, wait_count=39, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=6, tid=130889878599424
+[1766379885.542] [Consumer-1] Consumed item #55 (from Producer-0), buffer count: 4
+[SEM_WAIT_ENTER] full_slots: before wait, value=4, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=3, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=6, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=7, wait_count=39, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=7, tid=130889886992128
+[1766379885.546] [Consumer-0] Consumed item #56 (from Producer-1), buffer count: 3
+[SEM_WAIT_ENTER] full_slots: before wait, value=3, tid=130889878599424
+[SEM_WAIT_EXIT] full_slots: after wait, value=2, tid=130889878599424
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889878599424
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889878599424
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889878599424
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889878599424
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889878599424
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=7, tid=130889878599424
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=8, wait_count=39, tid=130889878599424
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=8, tid=130889878599424
+[1766379885.568] [Consumer-1] Consumed item #57 (from Producer-0), buffer count: 2
+[SEM_WAIT_ENTER] full_slots: before wait, value=2, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=1, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=8, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=9, wait_count=39, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=9, tid=130889886992128
+[1766379885.589] [Consumer-0] Consumed item #58 (from Producer-0), buffer count: 1
+[SEM_WAIT_ENTER] full_slots: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] full_slots: after wait, value=0, tid=130889886992128
+[SEM_WAIT_ENTER] buffer_mutex: before wait, value=1, tid=130889886992128
+[SEM_WAIT_EXIT] buffer_mutex: after wait, value=0, tid=130889886992128
+[SEM_SIGNAL_ENTER] buffer_mutex: before signal, value=0, tid=130889886992128
+[SEM_SIGNAL_WAKE] buffer_mutex: signaling, value=1, wait_count=0, tid=130889886992128
+[SEM_SIGNAL_EXIT] buffer_mutex: after signal, value=1, tid=130889886992128
+[SEM_SIGNAL_ENTER] empty_slots: before signal, value=9, tid=130889886992128
+[SEM_SIGNAL_WAKE] empty_slots: signaling, value=10, wait_count=39, tid=130889886992128
+[SEM_SIGNAL_EXIT] empty_slots: after signal, value=10, tid=130889886992128
+[1766379885.620] [Consumer-0] Consumed item #59 (from Producer-0), buffer count: 0
+[Consumer-1] Finished. Total consumed: 29
+[Consumer-0] Finished. Total consumed: 31
+
+总运行时间: 1.70 秒
+
+================== 统计信息 ==================
+生产者统计:
+ Producer-0: 20 items
+ Producer-1: 20 items
+ Producer-2: 20 items
+ 总计: 60 items
+
+消费者统计:
+ Consumer-0: 31 items
+ Consumer-1: 29 items
+ 总计: 60 items
+
+验证结果:
+ ✓ 生产和消费数量匹配
+ ✓ 没有物品丢失
+
+信号量状态:
+=== Semaphore Status: empty_slots ===
+Current value: 10
+Current wait count: 39
+Total wait operations: 39
+Total signal operations: 60
+============================
+=== Semaphore Status: full_slots ===
+Current value: 0
+Current wait count: 2
+Total wait operations: 2
+Total signal operations: 60
+============================
+=== Semaphore Status: buffer_mutex ===
+Current value: 1
+Current wait count: 0
+Total wait operations: 0
+Total signal operations: 120
+============================
+==============================================
+[SEM_DESTROY] empty_slots: destroying semaphore
+[SEM_DESTROY] full_slots: destroying semaphore
+[SEM_DESTROY] buffer_mutex: destroying semaphore

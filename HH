@@ -1,0 +1,50 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <sstream>
+
+using namespace std;
+
+// 自定义比较函数：比较两个字符串的两种拼接方式，选择更大的那种
+bool compare(const string &a, const string &b) {
+    return (a + b) > (b + a);
+}
+
+string largestNumber(vector<string>& nums) {
+    // 使用自定义的比较函数排序
+    sort(nums.begin(), nums.end(), compare);
+    
+    // 如果排序后第一个数字是"0"，那么结果就是"0"
+    if (nums[0] == "0") {
+        return "0";
+    }
+    
+    // 将排序后的字符串拼接起来
+    string result;
+    for (const string &num : nums) {
+        result += num;
+    }
+    
+    return result;
+}
+
+int main() {
+    string input;
+    cin >> input;
+    
+    // 将输入字符串按逗号分割
+    vector<string> nums;
+    stringstream ss(input);
+    string token;
+    
+    while (getline(ss, token, ',')) {
+        nums.push_back(token);
+    }
+    
+    // 找出能组成的最大数字
+    string result = largestNumber(nums);
+    cout << result << endl;
+    
+    return 0;
+}
